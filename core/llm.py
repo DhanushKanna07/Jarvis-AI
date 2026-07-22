@@ -8,11 +8,15 @@ class LLM:
         self.client = genai.Client(api_key=GEMINI_API_KEY)
         #self.model = "gemini-3.5-flash"
         self.model = "gemini-flash-latest"
-    def generate_response(self, prompt: str) -> str:
+    def generate_response(self, conversation):
 
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=prompt
-        )
+        try:
+            response = self.client.models.generate_content(
+                model=self.model,
+                contents=conversation
+            )
 
-        return response.text
+            return response.text
+
+        except Exception as e:
+            return f"Error: {e}"

@@ -1,10 +1,12 @@
 from core.llm import LLM
+from core.memory import ConversationMemory
 
 
 class Assistant:
 
     def __init__(self):
         self.llm = LLM()
+        self.memory = ConversationMemory()
 
     def chat(self):
 
@@ -19,6 +21,15 @@ class Assistant:
                 print("Jarvis: Goodbye!")
                 break
 
-            reply = self.llm.generate_response(user_input)
+            # Store user message
+            self.memory.add_user_message(user_input)
+
+            # Send full conversation
+            reply = self.llm.generate_response(
+                self.memory.get_history()
+            )
+
+            # Store assistant reply
+            self.memory.add_assistant_message(reply)
 
             print(f"\nJarvis: {reply}\n")
